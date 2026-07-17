@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#e11b22"/><text x="50" y="62" font-family="Arial, sans-serif" font-size="34" font-weight="800" fill="#fff" text-anchor="middle">LOKI</text></svg></template>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  @media (max-width: 560px) {
+    .lk-back { display: none !important; }
+  }
+  @media (max-width: 700px) {
+    .lk-croot > section, .lk-croot > footer { padding-left: 16px !important; padding-right: 16px !important; }
+    .lk-ptable { min-width: 0 !important; width: 100% !important; table-layout: fixed !important; }
+    .lk-desc-col { display: none !important; }
+    .lk-ptable th, .lk-ptable td { padding-left: 12px !important; padding-right: 12px !important; }
+    .lk-ptable td:first-child, .lk-ptable th:first-child { padding-left: 16px !important; }
+    .lk-ptable td:last-child, .lk-ptable th:last-child { padding-right: 16px !important; }
+    .lk-tablewrap { overflow-x: visible !important; }
+    .lk-ptable td:last-child, .lk-ptable th:last-child { width: 130px !important; }
+    .lk-ptable td:last-child span { padding: 6px 10px !important; font-size: 12.5px !important; white-space: nowrap !important; }
+    .lk-ptable td:first-child > div { flex-wrap: wrap !important; gap: 8px !important; }
+    .lk-ptable td:first-child > div > div { flex-wrap: wrap !important; }
+    .lk-ptable td:first-child span[style*="width: 46px"] { width: 38px !important; height: 38px !important; font-size: 15px !important; }
+  }
+</style>
+</helmet>
+<div class="lk-croot" style="font-family: 'Manrope', system-ui, sans-serif; color: #1a1413; background: #faf7f5; min-height: 100vh;">
+
+  <!-- TITLE -->
+  <section style="max-width: 1100px; margin: 0 auto; padding: clamp(48px, 8vw, 90px) clamp(20px, 5vw, 64px) clamp(28px, 4vw, 44px);">
+    <div style="display: flex; align-items: center; gap: 10px; color: #e11b22; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; margin-bottom: 16px;">
+      Cenovnik
+    </div>
+    <h1 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(36px, 5.5vw, 66px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 18px; max-width: 18ch; text-wrap: balance;">Cenovnik obuke</h1>
+    
+  </section>
+
+  <!-- TABLE CARD -->
+  <section style="padding: 0 clamp(16px, 5vw, 64px) clamp(20px, 4vw, 40px);">
+    <div style="max-width: 1100px; margin: 0 auto; background: #fff; border: 1px solid #efe7e3; border-radius: 24px; box-shadow: 0 30px 70px rgba(26,20,19,.10); overflow: hidden;">
+      <div class="lk-tablewrap" style="overflow-x: auto;">
+        <table class="lk-ptable" style="width: 100%; border-collapse: collapse; min-width: 620px;">
+          <thead>
+            <tr style="background: #1a1413; color: #fff; text-align: left;">
+              <th style="padding: 20px 28px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .04em; text-transform: uppercase;">Kategorija</th>
+              <th class="lk-desc-col" style="padding: 20px 20px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .04em; text-transform: uppercase;">Šta obuhvata</th>
+              <th style="padding: 20px 28px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; text-align: right; white-space: nowrap;">Cena</th>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+              <tr class="lk-row" style="border-top: 1px solid #f2ebe7; background: {{ r.rowBg }}; transition: background .2s ease;">
+                <td style="padding: 18px 28px;">
+                  <div style="display: flex; align-items: center; gap: 14px;">
+                    <span style="flex: none; display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: {{ r.badgeBg }}; color: {{ r.badgeColor }}; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px;">{{ r.code }}</span>
+                    <div style="display: flex; flex-direction: column; gap: 2px;">
+                      <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px;">{{ r.name }}<sc-if value="{{ r.popular }}" hint-placeholder-val="{{ true }}"><span style="padding: 3px 9px; border-radius: 100px; background: rgba(225,27,34,.12); color: #e11b22; font-size: 11px; font-weight: 800; letter-spacing: .03em;">POPULARNO</span></sc-if></div>
+                      <sc-if value="{{ r.sub }}" hint-placeholder-val="{{ true }}"><div style="color: #8a7c78; font-size: 13px; font-weight: 600;">{{ r.sub }}</div></sc-if>
+                    </div>
+                  </div>
+                </td>
+                <td class="lk-desc-col" style="padding: 18px 20px; color: #6b5d5a; font-size: 15px; line-height: 1.4;">{{ r.desc }}</td>
+                <td style="padding: 18px 28px; text-align: right; white-space: nowrap;">
+                  <span style="display: inline-block; padding: 8px 18px; border-radius: 100px; background: rgba(225,27,34,.1); color: #e11b22; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 15px;">Po dogovoru</span>
+                </td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO CARDS -->
+  <section style="padding: clamp(16px, 3vw, 28px) clamp(20px, 5vw, 64px) clamp(48px, 8vw, 80px);">
+    <div style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px;">
+      <div style="padding: 26px; border-radius: 18px; background: #fff; border: 1px solid #efe7e3;">
+        <span style="display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 13px; background: rgba(225,27,34,.1); color: #e11b22; margin-bottom: 16px;">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"></rect><path d="M2.5 9.5h19"></path><path d="M6 14.5h4"></path></svg>
+        </span>
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 6px;">Plaćanje na rate</div>
+        <div style="color: #8a7c78; font-size: 15px; line-height: 1.5;">Dogovaramo dinamiku plaćanja koja tebi odgovara.</div>
+      </div>
+      <div style="padding: 26px; border-radius: 18px; background: #fff; border: 1px solid #efe7e3;">
+        <span style="display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 13px; background: rgba(225,27,34,.1); color: #e11b22; margin-bottom: 16px;">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"></circle><path d="M3 20c0-3.2 2.7-5.2 6-5.2s6 2 6 5.2"></path><path d="M16.5 5.6a3.2 3.2 0 0 1 0 6"></path><path d="M18.5 20c0-2.2-.8-3.9-2.2-5"></path></svg>
+        </span>
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 6px;">Bez skrivenih troškova</div>
+        <div style="color: #8a7c78; font-size: 15px; line-height: 1.5;">Sve dogovaramo unapred i jasno, bez iznenađenja.</div>
+      </div>
+      <div style="padding: 26px; border-radius: 18px; background: #fff; border: 1px solid #efe7e3;">
+        <span style="display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 13px; background: rgba(225,27,34,.1); color: #e11b22; margin-bottom: 16px;">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l1.6-4.6A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.4L19 13"></path><path d="M3 13h18v4a1 1 0 0 1-1 1h-1.5"></path><path d="M6.5 18H4a1 1 0 0 1-1-1v-4"></path><circle cx="7.5" cy="18" r="1.6"></circle><circle cx="16.5" cy="18" r="1.6"></circle></svg>
+        </span>
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 6px;">25+ godina iskustva</div>
+        <div style="color: #8a7c78; font-size: 15px; line-height: 1.5;">Sigurna i kvalitetna obuka od 2001. u Ćupriji.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding: clamp(24px, 5vw, 48px) clamp(20px, 5vw, 64px) clamp(56px, 8vw, 90px); text-align: center;">
+    <a href="index.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 15px 30px; border-radius: 100px; background: #e11b22; color: #fff; font-weight: 700; font-size: 16px; box-shadow: 0 10px 26px rgba(225,27,34,.35);" style-hover="{{ ctaHover }}">← Nazad na sajt</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="padding: 40px clamp(20px, 5vw, 64px); border-top: 1px solid #efe7e3;">
+    <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; color: #8a7c78; font-size: 14px;">
+      <span>© 2026 Loki Auto škola · Cara Lazara 72e, Ćuprija</span>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: &quot;100%&quot;, &quot;height&quot;: 900}}">
+class Component extends DCLogic {
+  renderVals() {
+    const rows = [
+      { code: 'F', name: 'Traktor', desc: 'Teorijska nastava i praktična obuka' },
+      { code: 'A1', name: 'Laki motocikl', desc: 'Motocikli do 125 ccm — teorija i vožnja' },
+      { code: 'A2', name: 'Motocikl', sub: '(srednja snaga)', desc: 'Teorijska nastava i praktična obuka' },
+      { code: 'A', name: 'Motocikl', desc: 'Bez ograničenja snage — teorija i vožnja' },
+      { code: 'B', name: 'Automobil', desc: 'Kompletna teorijska i praktična obuka' },
+      { code: 'C', name: 'Kamion', desc: 'Teorijska nastava i praktična obuka' },
+      { code: 'CE', name: 'Kamion', sub: 'sa prikolicom', desc: 'Praktična obuka za vuču prikolice' },
+      { code: '+', name: 'Prva pomoć', desc: 'Obavezna obuka za sve kategorije' },
+    ].map((r) => ({
+      ...r,
+      badgeBg: r.popular ? '#e11b22' : 'rgba(225,27,34,.1)',
+      badgeColor: r.popular ? '#fff' : '#e11b22',
+      rowBg: r.popular ? 'rgba(225,27,34,.05)' : '#fff',
+    }));
+
+    return {
+      rows,
+      backHover: { background: '#f2ebe7' },
+      ctaHover: { transform: 'translateY(-2px)', boxShadow: '0 16px 34px rgba(225,27,34,.45)' },
+      whiteHover: { transform: 'translateY(-2px)' },
+      backCtaHover: { background: 'rgba(255,255,255,.26)' },
+      notes: [
+        { icon: '💳', title: 'Plaćanje na rate', desc: 'Dogovaramo dinamiku plaćanja koja tebi odgovara.' },
+        { icon: '🤝', title: 'Bez skrivenih troškova', desc: 'Sve dogovaramo unapred i jasno, bez iznenađenja.' },
+        { icon: '🚗', title: '25+ godina iskustva', desc: 'Sigurna i kvalitetna obuka od 2001. u Ćupriji.' },
+      ],
+    };
+  }
+
+  componentDidMount() {
+    document.querySelectorAll('.lk-row').forEach((tr) => {
+      const base = tr.style.background;
+      tr.addEventListener('mouseenter', () => { tr.style.background = 'rgba(225,27,34,.06)'; });
+      tr.addEventListener('mouseleave', () => { tr.style.background = base; });
+    });
+  }
+}
+</script>
+</body>
+</html>
